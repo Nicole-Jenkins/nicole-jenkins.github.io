@@ -225,6 +225,31 @@
                 transition: none;
             }
         }
+        .roman-card {
+            display: flex;
+            align-items: center;
+            gap: 1.4rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .roman-card img {
+            width: 130px;
+            height: 130px;
+            flex-shrink: 0;
+            border-radius: 10px;
+            object-fit: cover;
+        }
+
+        .roman-card p {
+            margin-bottom: 0;
+        }
+
+        @media (max-width: 640px) {
+            .roman-card img {
+                width: 84px;
+                height: 84px;
+            }
+        }
     </style>
 </head>
 <body>
@@ -256,6 +281,15 @@
                 and detail, before being exported as FITS files to PixInsight for the final colour composite.</p>
                 <p><em>Coming soon: A working model of a datacube showcasing extractable wavelengths.</em></p>
             </div>
+
+            <a class="work-card roman-card" href="roman.html">
+                <img src="roman/Tarantula_v9/preview.jpg" width="1200" height="1200" alt="">
+                <div>
+                    <h3>New: Roman Space Telescope, at full size</h3>
+                    <p>Zoom right into my Tarantula Nebula, made from NASA's public Roman data. It's 19,400 pixels across.</p>
+                    <span class="work-card-cta">Explore the Roman images &#8594;</span>
+                </div>
+            </a>
 
             <section class="art-grid" aria-label="Astrophotography gallery">
                 <div class="art-tile">

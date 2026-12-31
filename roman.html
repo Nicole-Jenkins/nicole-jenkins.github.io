@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roman Space Telescope - Astrophysics Portfolio</title>
+    <meta name="description" content="Full-size, zoomable images processed by Nicole Jenkins from public Roman Space Telescope data.">
+    <meta property="og:title" content="Roman Space Telescope images - Nicole Jenkins">
+    <meta property="og:image" content="https://nicole-jenkins.github.io/roman/Tarantula_v9/preview.jpg">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .roman-feature {
+            display: grid;
+            grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+            gap: clamp(1.5rem, 3vw, 2.8rem);
+            align-items: start;
+            margin-bottom: 3rem;
+        }
+
+        .roman-image {
+            display: block;
+            border: 1px solid var(--border-lit);
+            border-radius: 14px;
+            overflow: hidden;
+            transition: border-color 0.2s ease;
+        }
+
+        .roman-image:hover,
+        .roman-image:focus-visible {
+            border-color: var(--accent);
+            outline: none;
+        }
+
+        .roman-image img {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        .roman-text p {
+            color: var(--muted);
+            line-height: 1.7;
+            margin-bottom: 1rem;
+        }
+
+        .roman-facts {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 0.45rem 1.2rem;
+            margin: 1.5rem 0;
+            font-size: 0.85rem;
+            line-height: 1.5;
+        }
+
+        .roman-facts dt {
+            color: var(--accent);
+        }
+
+        .roman-facts dd {
+            color: var(--muted);
+        }
+
+        .roman-details {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1rem;
+        }
+
+        .roman-credit {
+            color: var(--muted);
+            font-size: 0.85rem;
+            line-height: 1.6;
+            margin-top: 2rem;
+        }
+
+        @media (max-width: 900px) {
+            .roman-feature,
+            .roman-details {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="sitenav mono">
+        <div class="sitenav-inner">
+            <a href="index.html" class="sitenav-logo">Nicole Jenkins</a>
+            <nav class="sitenav-links" aria-label="Primary navigation">
+                <a href="about.html">About</a>
+                <a href="work.html">Work</a>
+                <a href="art.html">Art</a>
+                <a href="astrophotography.html" class="active">Astrophotography</a>
+                <a href="channel_mapping.html">Colour Mapping</a>
+                <a href="resources.html">Resources</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="page-shell">
+        <div class="page-inner">
+            <a href="astrophotography.html" class="fv-back mono">&#8592; Back to Astrophotography</a>
+            <div class="page-eyebrow mono">Full-size gallery</div>
+            <h1 class="page-title">Roman Space Telescope</h1>
+            <p class="page-lede">Images I've processed from NASA's public Roman data. Each one opens at full size, so you can zoom all the way in and have a wander.</p>
+
+            <section class="roman-feature" aria-labelledby="tarantula">
+                <a class="roman-image" href="roman/Tarantula_v9/index.html" aria-label="Open the zoomable Tarantula Nebula">
+                    <img src="roman/Tarantula_v9/preview.jpg" width="1200" height="1200" alt="The Tarantula Nebula: blue and lilac clouds of gas around a bright central star cluster, with copper-coloured dust and thousands of stars">
+                </a>
+                <div class="roman-text">
+                    <h2 class="fv-heading" id="tarantula">Tarantula Nebula</h2>
+                    <p>The Tarantula is a huge star-forming region in the Large Magellanic Cloud, one of our neighbouring galaxies, about 160,000 light-years away. This view is more than 800 light-years across.</p>
+                    <p>I joined the 66 survey tiles in Python, with scripts written with AI assistance, then combined and processed the three filters in PixInsight. The colours are representative: the longest wavelength is shown as red and the shortest as blue.</p>
+                    <dl class="roman-facts mono">
+                        <dt>Observed</dt><dd>15-16 December 2026 (UTC)</dd>
+                        <dt>Filters</dt><dd>F213 (red), F158 (green), F062 (blue)</dd>
+                        <dt>Full size</dt><dd>19,400 x 19,400 pixels</dd>
+                        <dt>Completed</dt><dd>December 2026</dd>
+                    </dl>
+                    <a class="btn-primary" href="roman/Tarantula_v9/index.html">Explore at full size</a>
+                </div>
+            </section>
+
+            <section aria-labelledby="details">
+                <h2 class="fv-heading" id="details">A closer look</h2>
+                <div class="roman-details">
+                    <figure class="fv-shot">
+                        <a href="roman/Tarantula_v9_facebook_R136.jpg"><img src="roman/Tarantula_v9_facebook_R136.jpg" width="2048" height="2048" loading="lazy" alt="R136, a dense cluster of white stars in glowing gas"></a>
+                        <figcaption><span class="mono">R136</span>The cluster at the heart of the nebula, home to some of the most massive stars known.</figcaption>
+                    </figure>
+                    <figure class="fv-shot">
+                        <a href="roman/Tarantula_v9_facebook_30_Dor_B.jpg"><img src="roman/Tarantula_v9_facebook_30_Dor_B.jpg" width="2048" height="2048" loading="lazy" alt="Copper dust and pale green wisps of gas among many stars"></a>
+                        <figcaption><span class="mono">30 Doradus B</span>The region around a supernova remnant, with copper-coloured dust and pale green wisps of gas.</figcaption>
+                    </figure>
+                    <figure class="fv-shot">
+                        <a href="roman/Tarantula_v9_facebook_Hodge_301.jpg"><img src="roman/Tarantula_v9_facebook_Hodge_301.jpg" width="2048" height="2048" loading="lazy" alt="A compact star cluster with several bright orange stars"></a>
+                        <figcaption><span class="mono">Hodge 301</span>An older cluster than R136. Its bright orange stars are red supergiants, near the end of their lives.</figcaption>
+                    </figure>
+                </div>
+            </section>
+
+            <p class="roman-credit mono">Data: NASA, STScI, Caltech/IPAC<br>Image Processing: Nicole Jenkins (UniSQ)</p>
+        </div>
+    </main>
+</body>
+</html>

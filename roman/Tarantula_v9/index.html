@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tarantula Nebula</title>
+<meta name="description" content="Zoom right in to Tarantula Nebula">
+<meta property="og:title" content="Tarantula Nebula">
+<meta property="og:image" content="https://nicole-jenkins.github.io/roman/Tarantula_v9/preview.jpg">
+<style>
+html, body { margin: 0; height: 100%; background: #000; color: #eee; font: 15px/1.4 system-ui, sans-serif; }
+body { display: flex; flex-direction: column; }
+#view { flex: 1; min-height: 0; }
+footer { padding: 10px 16px; display: flex; flex-wrap: wrap; gap: 4px 16px; justify-content: space-between; }
+footer a { color: #38e8c6; text-decoration: none; }
+footer a:hover, footer a:focus-visible { text-decoration: underline; }
+h1 { font-size: 1.05rem; margin: 0; }
+footer p { margin: 0; color: #aaa; }
+#zoom { display: flex; gap: 10px; align-items: center; }
+#zoom button { font: inherit; color: #eee; background: #222; border: 1px solid #666; border-radius: 6px;
+  padding: 4px 12px; cursor: pointer; }
+#zoom button:hover, #zoom button:focus-visible { background: #444; }
+#level { min-width: 6.5em; font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+<main id="view" aria-label="Zoomable image: Tarantula Nebula"></main>
+<footer>
+<a href="../../roman.html">&#8592; All Roman images</a>
+<h1>Tarantula Nebula</h1>
+<div id="zoom"><span id="level"></span><button id="full" type="button">View at 100%</button></div>
+<p>Data: NASA, STScI, Caltech/IPAC; Image Processing: Nicole Jenkins (UniSQ)</p>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/openseadragon@6.1.1/build/openseadragon/openseadragon.min.js"></script>
+<script>
+const viewer = OpenSeadragon({
+  id: "view",
+  prefixUrl: "https://cdn.jsdelivr.net/npm/openseadragon@6.1.1/build/openseadragon/images/",
+  tileSources: {"Image": {"xmlns": "http://schemas.microsoft.com/deepzoom/2008", "Url": "tiles/", "Format": "jpg", "Overlap": "0", "TileSize": "512", "Size": {"Width": "19400", "Height": "19400"}}},
+  drawer: "canvas",
+  immediateRender: true,
+  showNavigator: true,
+  navigatorPosition: "TOP_RIGHT",
+  maxZoomPixelRatio: 3,
+  visibilityRatio: 0.6,
+  gestureSettingsMouse: { clickToZoom: false, dblClickToZoom: true }
+});
+// 100% means one image pixel fills one pixel of the visitor's screen
+const level = document.getElementById("level");
+function showZoom() {
+  const image = viewer.world.getItemAt(0);
+  if (!image) return;
+  const percent = image.viewportToImageZoom(viewer.viewport.getZoom(true)) * window.devicePixelRatio * 100;
+  level.textContent = "Zoom: " + (percent < 10 ? percent.toFixed(1) : Math.round(percent)) + "%";
+}
+viewer.addHandler("open", showZoom);
+viewer.addHandler("animation", showZoom);
+viewer.addHandler("resize", showZoom);
+document.getElementById("full").addEventListener("click", () => {
+  const image = viewer.world.getItemAt(0);
+  if (image) viewer.viewport.zoomTo(image.imageToViewportZoom(1 / window.devicePixelRatio));
+});
+</script>
+</body>
+</html>
